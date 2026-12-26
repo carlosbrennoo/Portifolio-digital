@@ -1,6 +1,6 @@
 // ── CAROUSEL ──
   let carouselIndex = 0;
-  const totalCards = 5;
+  const totalCards = document.querySelectorAll('.project-card').length;
 
   function updateCarousel() {
     const track = document.getElementById('carouselTrack');
@@ -41,7 +41,7 @@
 
   // Fechar com ESC
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeProjectDetail();
+    if (e.key === 'Escape') { closeProjectDetail(); closeSecAuditDetail(); }
   });
 
   const nav = document.getElementById('navbar');
@@ -60,3 +60,23 @@
   }, { threshold: 0.12 });
 
   reveals.forEach(el => observer.observe(el));
+  function openSecAuditDetail() {
+    const page = document.getElementById('secaudit-detail-page');
+    page.classList.add('active');
+    page.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSecAuditDetail() {
+    const page = document.getElementById('secaudit-detail-page');
+    page.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  function toggleMenu(btn) {
+    const links = document.getElementById('navLinks');
+    const open = links.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  }
+  document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('open');
+  }));
